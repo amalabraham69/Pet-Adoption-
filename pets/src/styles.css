@@ -1,0 +1,122 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-emerald-accent: var(--emerald-accent);
+}
+
+:root {
+  --radius: 1rem;
+  /* Premium Emerald Sanctuary & Cozy Warm Cream Palette */
+  --background: oklch(0.985 0.008 85.0); /* Cozy Soft Cream #FAF8F5 */
+  --foreground: oklch(0.20 0.04 150.0);   /* Deep Forest Charcoal #14281F */
+  --card: oklch(1.0 0 0);                 /* Crisp White */
+  --card-foreground: oklch(0.20 0.04 150.0);
+  --popover: oklch(1.0 0 0);
+  --popover-foreground: oklch(0.20 0.04 150.0);
+  --primary: oklch(0.35 0.10 155.0);      /* Deep Emerald Sanctuary Green #1A4D38 */
+  --primary-foreground: oklch(0.98 0.01 150.0);
+  --secondary: oklch(0.93 0.03 155.0);    /* Sage Tint #E2EFE7 */
+  --secondary-foreground: oklch(0.25 0.08 155.0);
+  --muted: oklch(0.95 0.01 90.0);         /* Warm Soft Gray #F3F0EA */
+  --muted-foreground: oklch(0.50 0.04 150.0);
+  --accent: oklch(0.88 0.08 150.0);       /* Bright Sage Green #84CF9E */
+  --accent-foreground: oklch(0.20 0.06 155.0);
+  --destructive: oklch(0.55 0.22 25.0);   /* Soft Warm Rose */
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.91 0.015 90.0);       /* Gentle Border #E5E1D8 */
+  --input: oklch(0.91 0.015 90.0);
+  --ring: oklch(0.40 0.10 155.0);
+  --emerald-accent: oklch(0.65 0.15 155.0); /* Vibrant Emerald Glow */
+}
+
+.dark {
+  --background: oklch(0.16 0.03 155.0);  /* Dark Emerald Charcoal */
+  --foreground: oklch(0.96 0.01 150.0);
+  --card: oklch(0.22 0.04 155.0);
+  --card-foreground: oklch(0.96 0.01 150.0);
+  --popover: oklch(0.22 0.04 155.0);
+  --popover-foreground: oklch(0.96 0.01 150.0);
+  --primary: oklch(0.70 0.15 155.0);      /* Luminous Mint/Emerald */
+  --primary-foreground: oklch(0.16 0.04 155.0);
+  --secondary: oklch(0.28 0.05 155.0);
+  --secondary-foreground: oklch(0.96 0.01 150.0);
+  --muted: oklch(0.25 0.03 155.0);
+  --muted-foreground: oklch(0.70 0.03 155.0);
+  --accent: oklch(0.32 0.06 155.0);
+  --accent-foreground: oklch(0.96 0.01 150.0);
+  --destructive: oklch(0.65 0.20 25.0);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.30 0.03 155.0);
+  --input: oklch(0.30 0.03 155.0);
+  --ring: oklch(0.70 0.15 155.0);
+  --emerald-accent: oklch(0.75 0.16 155.0);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+}
+
+/* Custom Scroll Fade Animation Classes */
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fade-in-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Shimmer for Legendary Cards */
+@keyframes legendary-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(82, 183, 136, 0.2), 0 0 30px rgba(148, 201, 169, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(82, 183, 136, 0.4), 0 0 45px rgba(212, 163, 115, 0.25);
+  }
+}
+
+.legendary-card-glow {
+  animation: legendary-glow 4s infinite ease-in-out;
+}

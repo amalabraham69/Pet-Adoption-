@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Butter Yellow & Warm Amber Monochromatic Color System */
+  --paper: #FFFBEB;         /* Warm Soft Cream */
+  --ink: #2B231E;           /* Dark Warm Brown Text */
+  --ember: #F59E0B;         /* Warm Amber Primary Accent */
+  --peach: #FEF9C3;         /* Soft Light Yellow */
+  --butter: #FDE68A;        /* Golden Butter Yellow */
+  --moss: #FCD34D;          /* Pastel Gold */
+  --dusk: #FEF08A;          /* Light Yellow */
+  --gold-leaf: #FBBF24;     /* Rich Gold */
+
+  --background: #FFFBEB;
+  --foreground: #2B231E;
+  --card: #FFFFFF;
+  --card-foreground: #2B231E;
+  --primary: #F59E0B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FEF9C3;
+  --secondary-foreground: #2B231E;
+  --muted: #FFFBEB;
+  --muted-foreground: #8C7E75;
+  --accent: #F59E0B;
+  --accent-foreground: #FFFFFF;
+  --border: transparent;
+  --input: #FEF9C3;
+  --ring: #F59E0B;
+}
+
+/* Fixed Body Background & Paw Watermark Pattern */
+html, body {
+  min-height: 100vh;
+  background-color: #FFFBEB;
+  color: #2B231E;
+}
+
+.dark html, .dark body {
+  background-color: #0c0a09;
+  color: #FFFFFF;
+}
+
+.bubbly-card {
+  @apply rounded-3xl bg-white/90 dark:bg-stone-900/90 backdrop-blur-sm border-0 transition-all duration-300 shadow-sm hover:shadow-md;
+}
+
+.bubbly-badge {
+  @apply rounded-full px-3 py-1 font-display text-xs font-bold transition-transform;
+}
+
+.bubbly-button {
+  @apply rounded-full bg-[#F59E0B] text-white px-6 py-2.5 font-display text-xs font-extrabold shadow-sm hover:bg-amber-600 hover:scale-105 active:scale-95 transition-all duration-200 border-0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFBEB;
+}
+::-webkit-scrollbar-thumb {
+  background: #FCD34D;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F59E0B;
+}
+
+/* Scroll Animation Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ScrollFade intersection observer animation classes */
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Infinite left-scroll marquee */
+@keyframes marqueeScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
